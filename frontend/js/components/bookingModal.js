@@ -122,6 +122,13 @@ export function initBookingModal(apiBase, showToast, onSuccessCallback) {
 
     if (!validateForm()) return;
 
+    const submitBtn = document.getElementById('booking-submit-btn');
+    const originalBtnHTML = submitBtn.innerHTML;
+    
+    // Disable button to prevent double-click race conditions
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+
     const editBookingId = document.getElementById('edit-booking-id').value;
     const isEditMode = !!editBookingId;
 
@@ -166,6 +173,10 @@ export function initBookingModal(apiBase, showToast, onSuccessCallback) {
     } catch (err) {
       console.error(err);
       showToast('Error', 'Failed to communicate with server.', 'error');
+    } finally {
+      // Restore button state
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
     }
   });
 

@@ -69,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Drawer closing bindings
   const closeDrawer = () => {
     detailsDrawer.classList.remove('active');
-    clearActiveRoute();
   };
   drawerCloseBtn.addEventListener('click', closeDrawer);
   drawerCloseOverlay.addEventListener('click', closeDrawer);
@@ -320,6 +319,7 @@ function renderStationsSidebar() {
 
 // Select a station, centers map and opens drawer
 function selectStation(stationId) {
+  clearActiveRoute();
   state.selectedStationId = stationId;
   
   // Highlight card in sidebar list
@@ -628,7 +628,10 @@ function drawRouteLine(start, end) {
       lineOptions: {
         styles: [{ color: '#10b981', weight: 6, opacity: 0.85 }] // Emerald green line
       },
-      createMarker: function() { return null; } // Don't show default blue route markers
+      createMarker: function(i, wp) {
+        // Return an invisible marker to prevent Leaflet Routing Machine from throwing a null reference error
+        return L.marker(wp.latLng, { opacity: 0, interactive: false });
+      }
     }).addTo(mapObj);
 
     showToast('Route Loaded', 'Directions loaded on map!', 'success');
