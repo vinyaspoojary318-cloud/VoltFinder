@@ -9,7 +9,9 @@ import { initProfileModal } from './components/profileModal.js';
 import { initBookingModal } from './components/bookingModal.js';
 
 // Configuration
-const API_BASE = window.location.origin.includes('localhost:5000') ? '/api' : 'http://localhost:5000/api';
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? (window.location.port === '5000' ? '/api' : 'http://localhost:5000/api')
+  : '/api';
 
 // Application State
 let state = {
